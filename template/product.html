@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products - Michael Shoes</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #333;
+            background-image: url("{{ url_for('static', filename='ker.jpg') }}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        header {
+            background-color: white;
+            padding: 30px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #ff0000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            padding: 0; /* Ensures proper alignment by removing default padding */
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        main {
+            flex-grow: 1;
+            padding: 50px;
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ff0000;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .sneaker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .sneaker-item {
+            border: 1px solid #ddd;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .sneaker-item img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .sneaker-item h3 {
+            margin-bottom: 5px;
+            color: #ff0000;
+        }
+
+        .sneaker-item p {
+            margin-bottom: 10px;
+            font-weight: bold; /* Highlight the product name */
+        }
+
+        .sneaker-item .sizes,
+        .sneaker-item .colors {
+            margin-bottom: 10px;
+        }
+
+        .sneaker-item label {
+            display: block;
+            margin-bottom: 5px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .sneaker-item select {
+            width: 100%;
+            padding: 5px;
+            border-radius: 3px;
+            color: #333; /* Ensure text is visible on white select box */
+        }
+
+        .sneaker-item button {
+            background-color: #ff0000;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .sneaker-item button:hover {
+            background-color: #cc0000;
+        }
+
+        footer {
+            background-color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="logo">Michael Shoes</div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('product') }}">Product</a></li>
+                <li><a href="{{ url_for('about') }}">About Us</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+                <li><a href="{{ url_for('records') }}">Records</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <h2>Michael Shoes Product Catalog</h2>
+
+    {% set products = [
+        {'name': 'Air Stride', 'image': 's1.avif'},
+        {'name': 'Urban Sprint', 'image': 's2.avif'},
+        {'name': 'Comfort Runner', 'image': 's3.jpg'},
+        {'name': 'Classic Leather', 'image': 's4.avif'},
+        {'name': 'Street Edge', 'image': 's5.webp'},
+        {'name': 'SportFlex', 'image': 's6.avif'},
+        {'name': 'Vintage Classic', 'image': 's7.avif'},
+        {'name': 'Power Glide', 'image': 's8.webp'},
+        {'name': 'Tempo Lite', 'image': 's9.webp'},
+        {'name': 'Trail Blazer', 'image': 's10.avif'},
+        {'name': 'Hyper Speed', 'image': 's11.webp'},
+        {'name': 'Elegant Slip-on', 'image': 's12.jpg'}
+    ] %}
+
+    <div class="sneaker-grid">
+        {% for product in products %}
+            <div class="sneaker-item">
+                <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+                <h3>₱1299</h3>
+                <p>{{ product.name }}</p>
+                <div class="sizes">
+                    <label>Size:</label>
+                    <select id="size-{{ loop.index }}">
+                        <option>7</option>
+                        <option>8</option>
+                        <option>9</option>
+                        <option>10</option>
+                        <option>11</option>
+                    </select>
+                </div>
+                <div class="colors">
+                    <label>Color:</label>
+                    <select id="color-{{ loop.index }}">
+                        <option>Black</option>
+                        <option>White</option>
+                        <option>Gray</option>
+                    </select>
+                </div>
+                <button onclick="addToCart('{{ product.name }}', document.getElementById('size-{{ loop.index }}').value, document.getElementById('color-{{ loop.index }}').value)">
+                    Add to Cart
+                </button>
+            </div>
+        {% endfor %}
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 Michael Shoes. All rights reserved.</p>
+</footer>
+
+<script>
+    function addToCart(name, size, color) {
+        // You would typically send this data to a server, but for this client-side example:
+        alert(`${name} (Size: ${size}, Color: ${color}) added to cart!`);
+
+        // If you want to use local storage to record the cart item:
+        let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+        cart.push({ name: name, size: size, color: color, price: 1299, quantity: 1 });
+        localStorage.setItem('cartItems', JSON.stringify(cart));
+    }
+</script>
+
+</body>
+</html>
